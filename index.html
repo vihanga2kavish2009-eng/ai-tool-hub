@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VI AI Hub</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e);
+    color:white;
+}
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+h1{
+    font-size:40px;
+    background:linear-gradient(90deg,#00f5ff,#8a2be2);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.search-bar{
+    margin-top:20px;
+}
+input,select{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin:5px;
+}
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:30px;
+}
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 15px #00f5ff;
+}
+.card h3{
+    margin:10px 0;
+}
+.card p{
+    font-size:14px;
+    opacity:0.8;
+}
+button{
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    background:#00f5ff;
+    cursor:pointer;
+}
+button:hover{
+    background:#8a2be2;
+    color:white;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    opacity:0.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VI AI Hub</h1>
+<p>Discover the Best AI Tools in One Place</p>
+
+<div class="search-bar">
+<input type="text" id="search" placeholder="Search AI tools...">
+<select id="category">
+<option value="All">All Categories</option>
+<option value="Writing">Writing</option>
+<option value="Image">Image</option>
+<option value="Video">Video</option>
+<option value="Coding">Coding</option>
+<option value="Productivity">Productivity</option>
+</select>
+</div>
+</header>
+
+<div class="container" id="toolsContainer"></div>
+
+<footer>
+© 2026 VI AI Hub | Built by Vihanga Kavish
+</footer>
+
+<script>
+const tools = [
+{name:"ChatGPT",category:"Writing",desc:"Advanced AI chatbot for writing & coding.",link:"https://chat.openai.com"},
+{name:"Midjourney",category:"Image",desc:"AI image generation tool.",link:"https://www.midjourney.com"},
+{name:"Canva AI",category:"Image",desc:"AI design tools inside Canva.",link:"https://www.canva.com"},
+{name:"Grammarly",category:"Writing",desc:"AI grammar assistant.",link:"https://www.grammarly.com"},
+{name:"Notion AI",category:"Productivity",desc:"AI writing inside Notion.",link:"https://www.notion.so"},
+{name:"Runway ML",category:"Video",desc:"AI video editing platform.",link:"https://runwayml.com"},
+{name:"Copy.ai",category:"Writing",desc:"AI copywriting tool.",link:"https://www.copy.ai"},
+{name:"Jasper AI",category:"Writing",desc:"Marketing AI writer.",link:"https://www.jasper.ai"},
+{name:"Pictory",category:"Video",desc:"Text to video AI tool.",link:"https://pictory.ai"},
+{name:"Synthesia",category:"Video",desc:"AI avatar video generator.",link:"https://www.synthesia.io"},
+{name:"DALL·E",category:"Image",desc:"AI image generator by OpenAI.",link:"https://openai.com/dall-e"},
+{name:"Leonardo AI",category:"Image",desc:"AI art generation tool.",link:"https://leonardo.ai"},
+{name:"GitHub Copilot",category:"Coding",desc:"AI coding assistant.",link:"https://github.com/features/copilot"},
+{name:"Codeium",category:"Coding",desc:"Free AI coding assistant.",link:"https://codeium.com"},
+{name:"Replit AI",category:"Coding",desc:"AI coding inside Replit.",link:"https://replit.com"},
+{name:"Tome AI",category:"Productivity",desc:"AI presentation builder.",link:"https://tome.app"},
+{name:"Beautiful.ai",category:"Productivity",desc:"AI presentation design.",link:"https://www.beautiful.ai"},
+{name:"Quillbot",category:"Writing",desc:"AI paraphrasing tool.",link:"https://quillbot.com"},
+{name:"Remove.bg",category:"Image",desc:"AI background remover.",link:"https://remove.bg"},
+{name:"Descript",category:"Video",desc:"AI audio & video editor.",link:"https://www.descript.com"}
+];
+
+function displayTools(filteredTools){
+    const container=document.getElementById("toolsContainer");
+    container.innerHTML="";
+    filteredTools.forEach(tool=>{
+        container.innerHTML+=`
+        <div class="card">
+            <h3>${tool.name}</h3>
+            <p>${tool.desc}</p>
+            <p><strong>Category:</strong> ${tool.category}</p>
+            <button onclick="window.open('${tool.link}','_blank')">Visit</button>
+        </div>`;
+    });
+}
+
+document.getElementById("search").addEventListener("input",filterTools);
+document.getElementById("category").addEventListener("change",filterTools);
+
+function filterTools(){
+    const search=document.getElementById("search").value.toLowerCase();
+    const category=document.getElementById("category").value;
+
+    const filtered=tools.filter(tool=>{
+        return (tool.name.toLowerCase().includes(search)) &&
+        (category==="All" || tool.category===category);
+    });
+
+    displayTools(filtered);
+}
+
+displayTools(tools);
+</script>
+
+</body>
+</html>
